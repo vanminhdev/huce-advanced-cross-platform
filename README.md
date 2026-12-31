@@ -1,5 +1,42 @@
-# Phát triển ứng dụng đa nền tảng nâng cao
+# Mã đi kèm giáo trình Phát triển ứng dụng đa nền tảng nâng cao
 
-Mã nguồn đi kèm giáo trình *Phát triển ứng dụng đa nền tảng nâng cao*, học phần 607706, Khoa Công nghệ thông tin, Trường Đại học Xây dựng Hà Nội.
+Mã Dart và Flutter của các ví dụ, bài tập tìm lỗi và thực nghiệm trong giáo trình. Đã chạy với Flutter 3.50.4, Dart 3.14.4.
 
-Mã được bổ sung dần theo từng chương.
+## Chạy
+
+```bash
+flutter create --platforms=android,web --project-name sach .  # bỏ qua nếu đã có android/ và web/
+rm -f test/widget_test.dart
+flutter pub get
+dart run build_runner build
+flutter test
+flutter run
+```
+
+Lệnh `flutter create` chỉ bổ sung thư mục nền tảng còn thiếu, không ghi đè mã đã có. Thêm tham số `--dart-define-from-file=cau_hinh/dev.json` khi cần cấu hình môi trường.
+
+## Vị trí mã
+
+| Thư mục, tệp | Nội dung |
+|---|---|
+| `lib/cNN.dart`, `lib/cNNb.dart` | Ví dụ của chương NN |
+| `lib/loi_NN.dart` | Mã có lỗi cài sẵn trong bài tập chương NN, không dùng cho mục đích khác |
+| `lib/main.dart` | Ứng dụng mẫu chạy không cần máy chủ |
+| `test/` | Kiểm thử của các ví dụ |
+| `test/thuc_nghiem/` | Thực nghiệm đếm, kết quả không phụ thuộc máy (chương 2, 4, 7, 8, 9, 13) |
+| `integration_test/` | Thực nghiệm đo thời gian, chạy trên thiết bị thật (chương 5, 6, 15) |
+| `trien_khai/nginx.conf` | Cấu hình NGINX cho bản web (chương 16) |
+
+## Thực nghiệm
+
+```bash
+flutter test test/thuc_nghiem
+flutter drive --profile --driver=test_driver/integration_test.dart \
+  --target=integration_test/do_hieu_nang_test.dart -d <mã thiết bị>
+flutter drive --profile --driver=test_driver/integration_test.dart \
+  --target=integration_test/do_danh_sach_anh_test.dart -d <mã thiết bị>
+```
+
+Mỗi dòng kết quả bắt đầu bằng `KET_QUA`. Ghi kèm mẫu máy, phiên bản hệ điều hành và ngày đo.
+
+Ảnh mẫu trong `test/anh_mau` được tạo trên Linux. Trên hệ điều hành khác, kiểm thử ảnh mẫu có thể lệch; tạo lại bằng `flutter test --update-goldens`.
