@@ -40,3 +40,7 @@ flutter drive --profile --driver=test_driver/integration_test.dart \
 Mỗi dòng kết quả bắt đầu bằng `KET_QUA`. Ghi kèm mẫu máy, phiên bản hệ điều hành và ngày đo.
 
 Ảnh mẫu trong `test/anh_mau` được tạo trên Linux. Trên hệ điều hành khác, kiểm thử ảnh mẫu có thể lệch; tạo lại bằng `flutter test --update-goldens`.
+
+## Giấy phép
+
+Mã trong kho này theo giấy phép MIT, xem `LICENSE`.
