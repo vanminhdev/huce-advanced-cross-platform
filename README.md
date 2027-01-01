@@ -22,6 +22,8 @@ Lệnh `flutter create` chỉ bổ sung thư mục nền tảng còn thiếu, kh
 | `lib/cNN.dart`, `lib/cNNb.dart` | Ví dụ của chương NN |
 | `lib/loi_NN.dart` | Mã có lỗi cài sẵn trong bài tập chương NN, không dùng cho mục đích khác |
 | `lib/main.dart` | Ứng dụng mẫu chạy không cần máy chủ |
+| `lib/xem_dong.dart` | Dòng sản phẩm bị tràn để xem trong Flutter Inspector (chương 2); thêm `--dart-define=SUA=true` để xem bản đã sửa |
+| `lib/xem_dung.dart` | 20 dòng dùng `watch` và 20 dòng dùng `select` để xem thẻ Rebuild Stats (chương 7); thêm sản phẩm bằng tiện ích `ext.cuahang.them` của VM service |
 | `test/` | Kiểm thử của các ví dụ |
 | `test/thuc_nghiem/` | Thực nghiệm đếm, kết quả không phụ thuộc máy (chương 2, 4, 7, 8, 9, 13) |
 | `integration_test/` | Thực nghiệm đo thời gian, chạy trên thiết bị thật (chương 5, 6, 15) |
