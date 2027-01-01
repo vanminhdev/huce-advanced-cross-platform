@@ -3,6 +3,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - build/**
+    - thuc_nghiem/**  # các gói riêng, có pubspec.yaml của mình
     - lib/**.g.dart
     - lib/**.freezed.dart
     - lib/**.config.dart
