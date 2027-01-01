@@ -82,7 +82,9 @@ final router = GoRouter(
     }
     if (daVao && oTrangVao) {
       final tu = state.uri.queryParameters['tu'] ?? '';
-      final noiBo = tu.startsWith('/') && !tu.startsWith('//');
+      final noiBo = tu.startsWith('/') &&
+          !tu.startsWith('//') &&
+          !tu.contains(r'\');
       return noiBo ? tu : '/san-pham';
     }
     return null;

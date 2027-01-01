@@ -120,7 +120,7 @@ void main() {
     c03.phien.dat(false);
     await t.pumpAndSettle();
     expect(find.text('dang-nhap'), findsOneWidget);
-    for (final xau in ['https://xau.example/x', '//xau.example/x']) {
+    for (final xau in ['https://xau.example/x', '//xau.example/x', r'/\xau.example/x']) {
       c03.phien.daDangNhap = false;
       c03.router.go('/dang-nhap?tu=${Uri.encodeComponent(xau)}');
       await t.pumpAndSettle();

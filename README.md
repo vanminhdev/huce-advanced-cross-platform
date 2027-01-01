@@ -25,6 +25,7 @@ Lệnh `flutter create` chỉ bổ sung thư mục nền tảng còn thiếu, kh
 | `test/` | Kiểm thử của các ví dụ |
 | `test/thuc_nghiem/` | Thực nghiệm đếm, kết quả không phụ thuộc máy (chương 2, 4, 7, 8, 9, 13) |
 | `integration_test/` | Thực nghiệm đo thời gian, chạy trên thiết bị thật (chương 5, 6, 15) |
+| `thuc_nghiem/mien`, `thuc_nghiem/cua_hang` | Ứng dụng cửa hàng ba tầng, tầng Domain là gói Dart riêng; dùng cho thực nghiệm chương 10, 11, 12, 14 |
 | `trien_khai/nginx.conf` | Cấu hình NGINX cho bản web (chương 16) |
 
 ## Thực nghiệm
@@ -35,6 +36,12 @@ flutter drive --profile --driver=test_driver/integration_test.dart \
   --target=integration_test/do_hieu_nang_test.dart -d <mã thiết bị>
 flutter drive --profile --driver=test_driver/integration_test.dart \
   --target=integration_test/do_danh_sach_anh_test.dart -d <mã thiết bị>
+```
+
+Chương 10, 11, 12, 14 chạy trên máy tính, không cần thiết bị. Các thay đổi được thử trên bản sao trong thư mục tạm:
+
+```bash
+python thuc_nghiem/chay.py 10 11 12 14
 ```
 
 Mỗi dòng kết quả bắt đầu bằng `KET_QUA`. Ghi kèm mẫu máy, phiên bản hệ điều hành và ngày đo.
